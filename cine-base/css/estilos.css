@@ -1,0 +1,45 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #f4f3f9;
+  background: #151320;
+  --panel: #242137;
+  --accent: #ffe292;
+  --muted: #d2cde4;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(68rem, 92%); margin-inline: auto; }
+header { border-bottom: 1px solid #4b4562; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-block: 1rem; }
+nav .marca { margin-right: auto; font-size: 1.25rem; font-weight: 800; }
+a { color: var(--accent); }
+a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+main { padding-block: 2.5rem; }
+h1 { font-size: clamp(2rem, 6vw, 3.3rem); margin-block: .35em; }
+h2 { line-height: 1.2; }
+p { line-height: 1.55; }
+.etiqueta { color: var(--accent); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.meta { color: var(--muted); }
+.cartelera { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-top: 2rem; }
+.tarjeta, .panel { background: var(--panel); border: 1px solid #4b4562; border-radius: 1rem; }
+.tarjeta { overflow: hidden; }
+.panel, .contenido { padding: 1.25rem; }
+.cartel { display: grid; place-items: center; min-height: 12rem; font-size: 4.5rem; }
+.orbita { background: radial-gradient(ellipse at 30% 15%, #4e72ab, #25304d 70%); }
+.faro { background: linear-gradient(145deg, #326962, #132f37 75%); }
+.medianoche { background: linear-gradient(145deg, #864a65, #382643 75%); }
+.ficha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem; margin-block: 1.5rem; }
+.ficha .cartel { border-radius: 1rem; }
+.resenas { max-width: 44rem; }
+.resenas .panel { margin-block: 1rem; }
+form { display: grid; gap: .6rem; max-width: 28rem; }
+input, select, textarea { font: inherit; padding: .65rem; background: #181626; color: inherit; border: 1px solid #a29ab7; border-radius: .35rem; width: 100%; }
+textarea { resize: vertical; }
+button, .boton { font: inherit; display: inline-block; width: fit-content; padding: .55rem .85rem; color: #211725; background: var(--accent); border: 0; border-radius: .4rem; font-weight: 700; }
+button:disabled { opacity: .75; }
+footer { border-top: 1px solid #4b4562; padding-block: 1rem; }
+@media (max-width: 40rem) { .ficha { grid-template-columns: 1fr; } }
