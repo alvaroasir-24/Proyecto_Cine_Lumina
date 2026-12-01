@@ -36,6 +36,7 @@ if (isset($_GET['editar']) && ctype_digit($_GET['editar'])) {
       <a class="marca" href="index.php">Cine Lumina</a>
       <a href="index.php">Cartelera</a>
       <a href="estrenos.php">Estrenos</a>
+      <a href="entradas.php">Entradas</a>
       <span>Hola, <strong><?= htmlspecialchars($_SESSION['alias']) ?></strong></span>
       <a href="panel.php">Panel</a>
       <form action="logout.php" method="post" style="display: inline; width: auto;">

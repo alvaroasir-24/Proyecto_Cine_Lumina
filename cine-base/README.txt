@@ -38,9 +38,12 @@ código HTTP 403 ("Acceso restringido al entorno local.").
 ------------------------------------------------------------------------
 - URL inicial (cartelera):  http://localhost/cine-base/index.php
 - Solo estrenos (< 2 sem):  http://localhost/cine-base/estrenos.php
+- Compra de entradas:       http://localhost/cine-base/entradas.php
+- Registro de usuarios:     http://localhost/cine-base/registro.php
 - Acceso / Login:           http://localhost/cine-base/acceso.php
 - Panel de administración:  http://localhost/cine-base/panel.php
 - Medición de rendimiento:  http://localhost/cine-base/rendimiento.php
+- Diagrama E/R (draw.io):   cine-base/diagrama_er.drawio
 
 Credenciales ficticias creadas por instalar.php:
 - Administrador:  alias: admin  |  contraseña: admin1234  |  rol: admin
@@ -50,6 +53,21 @@ Credenciales ficticias creadas por instalar.php:
 
 3. RESULTADOS DE LAS PRUEBAS OBLIGATORIAS
 ------------------------------------------------------------------------
+- Ampliación 2 · Registro público de usuarios (registro.php):
+  Se añadió el enlace "Registrarse" junto a "Iniciar sesión" en la barra de
+  navegación. Cualquier visitante puede crear una cuenta con rol 'publico',
+  validando longitud del alias (2-40), contraseña (mín. 4 y coincidencia),
+  alias único y cifrado con password_hash(). Tras registrarse inicia sesión
+  automáticamente (session_regenerate_id(true)) y redirige a index.php.
+
+- Ampliación 2 · Venta de entradas (entradas.php y tabla entradas):
+  Los usuarios identificados pueden comprar entradas eligiendo película, sala
+  (Sala 1, Sala 2, Sala 3 IMAX, Sala 4 VOSE), asiento (A1..E8), fecha y hora
+  (16:30, 19:00, 21:30, 23:15). El servidor valida todos los campos, toma el
+  usuario_id de la sesión, comprueba que el asiento no esté ocupado (índice
+  UNIQUE (pelicula_id, sala, fecha, hora, asiento)) y muestra el historial en
+  "Mis entradas". Las peticiones POST sin sesión devuelven HTTP 403.
+
 - Sección Estrenos (< 2 semanas):
   La tabla peliculas incorpora la columna fecha_estreno (DATE, por defecto
   CURRENT_DATE). Tanto la sección "Estrenos" en index.php como la página
@@ -151,3 +169,19 @@ Credenciales ficticias creadas por instalar.php:
    - Lo que recibe el navegador: únicamente el código HTML ya renderizado y
      la hoja de estilos CSS enlazada, sin rastro del código PHP, las consultas
      SQL ni las credenciales de acceso a la base de datos.
+
+
+5. DIAGRAMA E/R DE LA BASE DE DATOS (cine_lumina)
+------------------------------------------------------------------------
+El diagrama Entidad-Relación se encuentra en: cine-base/diagrama_er.drawio
+(abrir con draw.io / app.diagrams.net).
+
+Cardinalidades y reglas de integridad:
+- usuarios (1) --- (N) resenas: un usuario puede escribir muchas reseñas, pero
+  solo una por película (UNIQUE (usuario_id, pelicula_id)).
+- peliculas (1) --- (N) resenas: una película recibe muchas reseñas; al borrar
+  la película se borran en cascada (ON DELETE CASCADE).
+- usuarios (1) --- (N) entradas: un usuario puede comprar muchas entradas.
+- peliculas (1) --- (N) entradas: una película emite muchas entradas con
+  unicidad de asiento por sesión (UNIQUE (pelicula_id, sala, fecha, hora,
+  asiento)) y borrado en cascada (ON DELETE CASCADE).

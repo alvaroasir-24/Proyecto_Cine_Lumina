@@ -50,7 +50,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <a class="marca" href="index.php">Cine Lumina</a>
       <a href="index.php">Cartelera</a>
       <a href="estrenos.php">Estrenos</a>
+      <a href="entradas.php">Entradas</a>
       <a href="acceso.php">Iniciar sesión</a>
+      <a href="registro.php">Registrarse</a>
     </nav>
   </header>
   <main class="wrap">

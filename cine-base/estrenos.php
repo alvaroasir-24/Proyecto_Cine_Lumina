@@ -31,6 +31,7 @@ $carteles = [
       <a class="marca" href="index.php">Cine Lumina</a>
       <a href="index.php">Cartelera</a>
       <a href="estrenos.php">Estrenos</a>
+      <a href="entradas.php">Entradas</a>
 
       <?php if (isset($_SESSION['alias'])): ?>
         <span>Hola, <strong><?= htmlspecialchars($_SESSION['alias']) ?></strong></span>
@@ -44,6 +45,7 @@ $carteles = [
         </form>
       <?php else: ?>
         <a href="acceso.php">Iniciar sesión</a>
+        <a href="registro.php">Registrarse</a>
       <?php endif; ?>
     </nav>
   </header>

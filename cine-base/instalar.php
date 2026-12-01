@@ -52,6 +52,19 @@ try {
         FOREIGN KEY (pelicula_id) REFERENCES peliculas(id) ON DELETE CASCADE
     ) ENGINE=InnoDB");
 
+    $conexion->exec("CREATE TABLE IF NOT EXISTS entradas (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        usuario_id INT UNSIGNED NOT NULL,
+        pelicula_id INT UNSIGNED NOT NULL,
+        sala VARCHAR(30) NOT NULL,
+        asiento VARCHAR(10) NOT NULL,
+        fecha DATE NOT NULL,
+        hora TIME NOT NULL,
+        UNIQUE (pelicula_id, sala, fecha, hora, asiento),
+        FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
+        FOREIGN KEY (pelicula_id) REFERENCES peliculas(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB");
+
     // 4. Insertar las 3 películas iniciales (con fechas variadas para probar Estrenos < 2 semanas)
     $conexion->exec("INSERT IGNORE INTO peliculas (id, titulo, genero, duracion, sinopsis, fecha_estreno) VALUES
         (1, 'Órbita 9', 'Ciencia ficción', 108, 'Una técnica de comunicaciones recibe una señal procedente de una estación que lleva años deshabitada.', DATE_SUB(CURDATE(), INTERVAL 30 DAY)),

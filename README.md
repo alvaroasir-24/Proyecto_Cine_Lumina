@@ -27,6 +27,8 @@
   - Control de acceso en servidor (`exigirAdmin()` en `funciones.php`) con aislamiento entre sesiones.
 - 🛠️ **Panel de administración (`panel.php`):** alta, edición y borrado de películas con validación en servidor, patrón PRG (*Post/Redirect/Get*), aviso previo al borrado y eliminación en cascada (`ON DELETE CASCADE`) de reseñas asociadas.
 - ⭐ **Reseñas y anti-suplantación (`guardar_resena.php`):** 1 reseña por usuario y película, nota entera de `1` a `5`, comentario de `5` a `500` caracteres, autor obtenido de `$_SESSION['usuario_id']` y escape XSS con `htmlspecialchars()`.
+- 🪪 **Registro público de usuarios (`registro.php`):** accesible desde el botón **Registrarse** junto a **Iniciar sesión**, valida alias único y contraseñas, cifra con `password_hash()` e inicia sesión automáticamente con rol `publico`.
+- 🎟️ **Taquilla de entradas (`entradas.php`):** permite a los usuarios identificados comprar entradas eligiendo **película, sala, asiento (`A1`–`E8`), fecha y hora**, evitando asientos duplicados por sesión y mostrando el historial en *Mis entradas*.
 - ⚡ **Medición de rendimiento (`rendimiento.php`):** tiempos con `microtime(true)` y análisis del plan de ejecución con `EXPLAIN` sobre el índice `idx_resenas_pelicula`.
 
 ---
@@ -50,6 +52,8 @@ Proyecto_Cine_Lumina/
     ├── estrenos.php                     # Vista exclusiva de estrenos (< 2 semanas)
     ├── pelicula.php                     # Ficha dinámica y reseñas
     ├── acceso.php                       # Inicio de sesión
+    ├── registro.php                     # Registro público de nuevos usuarios
+    ├── entradas.php                     # Taquilla (sala, película, asiento, fecha y hora)
     ├── logout.php                       # Cierre de sesión por POST
     ├── panel.php                        # Panel de administración
     ├── guardar_pelicula.php             # Alta y edición de películas (POST)
@@ -57,6 +61,7 @@ Proyecto_Cine_Lumina/
     ├── guardar_resena.php               # Publicación de reseñas (POST)
     ├── rendimiento.php                  # Pruebas de rendimiento (microtime + EXPLAIN)
     ├── prueba_conexion.php              # Test rápido de conexión PDO
+    ├── diagrama_er.drawio               # Diagrama Entidad-Relación en draw.io
     └── README.txt                       # Memoria de pruebas y ficha técnica
 ```
 
@@ -89,9 +94,12 @@ EXIT;
 | :--- | :--- |
 | 🎞️ Cartelera | `http://localhost/cine-base/index.php` |
 | 🆕 Estrenos (< 2 semanas) | `http://localhost/cine-base/estrenos.php` |
+| 🎟️ Entradas | `http://localhost/cine-base/entradas.php` |
+| 🪪 Registro | `http://localhost/cine-base/registro.php` |
 | 🔐 Iniciar sesión | `http://localhost/cine-base/acceso.php` |
 | 🛠️ Panel de administración | `http://localhost/cine-base/panel.php` |
 | ⚡ Rendimiento y `EXPLAIN` | `http://localhost/cine-base/rendimiento.php` |
+| 🗺️ Diagrama E/R | [`cine-base/diagrama_er.drawio`](cine-base/diagrama_er.drawio) |
 
 ---
 
@@ -139,3 +147,9 @@ SELECT AVG(nota) AS media, COUNT(*) AS total FROM resenas WHERE pelicula_id = ?
    - **Navegador:** recibe únicamente el HTML ya renderizado y el CSS, sin código PHP, SQL ni credenciales.
 
 </details>
+
+---
+
+## 🗺️ Diagrama Entidad-Relación (E/R)
+
+El diagrama único de la base de datos `cine_lumina` (`usuarios`, `peliculas`, `resenas` y `entradas`) está guardado en formato **draw.io** en [`cine-base/diagrama_er.drawio`](cine-base/diagrama_er.drawio).

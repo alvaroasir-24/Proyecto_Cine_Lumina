@@ -73,6 +73,7 @@ if ($id && ctype_digit((string)$id)) {
       <a class="marca" href="index.php">Cine Lumina</a>
       <a href="index.php">Cartelera</a>
       <a href="estrenos.php">Estrenos</a>
+      <a href="entradas.php">Entradas</a>
 
       <?php if (isset($_SESSION['alias'])): ?>
         <span>Hola, <strong><?= htmlspecialchars($_SESSION['alias']) ?></strong></span>
@@ -86,6 +87,7 @@ if ($id && ctype_digit((string)$id)) {
         </form>
       <?php else: ?>
         <a href="acceso.php">Iniciar sesión</a>
+        <a href="registro.php">Registrarse</a>
       <?php endif; ?>
     </nav>
   </header>
@@ -116,6 +118,7 @@ if ($id && ctype_digit((string)$id)) {
             ?>
             <p><strong><?= $mediaFormateada ?> de 5 · <?= (int)$resumen['total'] ?> <?= $etiquetaVotos ?></strong></p>
           <?php endif; ?>
+          <p><a class="boton" href="entradas.php?pelicula_id=<?= $pelicula['id'] ?>">Comprar entrada</a></p>
         </section>
       </div>
 
